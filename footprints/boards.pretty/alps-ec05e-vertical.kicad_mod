@@ -1,0 +1,328 @@
+(footprint "alps-ec05e-vertical"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "Alps EC05E1220401 5mm hollow-shaft encoder, vertical (shaft perpendicular to PCB), 12 detents/12 pulses, no switch. Land pattern: Alps encoder catalog D-22 drawing No.3. Origin = shaft centre. Includes PCB cutout under the shaft (Edge.Cuts)")
+	(tags "alps ec05e encoder hollow shaft low profile")
+	(property "Reference" "REF**"
+		(at 0 -3.6 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "202848bd-177d-4b23-a3b5-876bd1c1de4e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "EC05E1220401"
+		(at 0 6.2 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "1196a242-9e6e-4176-a3d5-261de97304e2")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "https://tech.alpsalpine.com/e/products/detail/EC05E1220401/"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "81cb1f0b-648f-4b6d-b626-023fddfab337")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f9412356-8061-415e-9522-fc0540cb3edf")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -2.85 -2.5)
+		(end 2.85 -2.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "86ec40eb-eca8-42d4-b5f9-0643b4b21197")
+	)
+	(fp_line
+		(start 2.85 -2.5)
+		(end 2.85 3.7)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "321755b2-a63c-429d-9cdf-980188bae736")
+	)
+	(fp_line
+		(start 2.85 3.7)
+		(end -2.85 3.7)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "c0ffa15b-7a8a-4651-beaa-ff1e01888dc2")
+	)
+	(fp_line
+		(start -2.85 3.7)
+		(end -2.85 -2.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "c66981ee-e02d-4bf2-a5b2-1ed72e03b6a0")
+	)
+	(fp_circle
+		(center 0 0)
+		(end 1.1 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "d514d2fe-b489-4d20-b6c8-43e00e49e838")
+	)
+	(fp_line
+		(start -2.95 -2.6)
+		(end 2.95 -2.6)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "780411da-88e8-4ae7-90de-242bcd808014")
+	)
+	(fp_line
+		(start -2.95 -2.6)
+		(end -2.95 -1.55)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "776f0abf-3042-4530-8ac2-2ddb8a7b8af3")
+	)
+	(fp_line
+		(start 2.95 -2.6)
+		(end 2.95 -1.55)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "a1e0840e-0a59-44ba-b828-da55767f3f76")
+	)
+	(fp_line
+		(start -2.95 1.55)
+		(end -2.95 3.0)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "c981595d-73f2-4cad-af2b-384c675510ee")
+	)
+	(fp_line
+		(start 2.95 1.55)
+		(end 2.95 3.0)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "afe5131c-4e35-43af-96ac-8faea42cc4d3")
+	)
+	(fp_line
+		(start -4.9 -2.85)
+		(end 4.9 -2.85)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "d7297291-08f6-4eb7-bed0-d81de752b699")
+	)
+	(fp_line
+		(start 4.9 -2.85)
+		(end 4.9 5.05)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "567c3e08-6cc9-49fa-8edd-0ef310f2f989")
+	)
+	(fp_line
+		(start 4.9 5.05)
+		(end -4.9 5.05)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "82ba7619-2f5d-4e7f-8061-c0dbfa6a8bc1")
+	)
+	(fp_line
+		(start -4.9 5.05)
+		(end -4.9 -2.85)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "eda48ba1-88f9-4a02-960d-3b918a7754c7")
+	)
+	(fp_line
+		(start -1.5 -1.5)
+		(end -0.458 -1.5)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "Edge.Cuts")
+		(uuid "625acf90-3e53-47c8-82be-0360ceaa4162")
+	)
+	(fp_arc
+		(start -0.458 -1.5)
+		(mid 0 -1.8)
+		(end 0.458 -1.5)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "Edge.Cuts")
+		(uuid "66588e19-f568-4441-948a-f0e9d341af7b")
+	)
+	(fp_line
+		(start 0.458 -1.5)
+		(end 1.5 -1.5)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "Edge.Cuts")
+		(uuid "e2a9c785-bfc1-4aa7-8a44-6425689fbcb4")
+	)
+	(fp_line
+		(start 1.5 -1.5)
+		(end 1.5 1.5)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "Edge.Cuts")
+		(uuid "27a320ae-c878-47b9-a677-c5e299450bdc")
+	)
+	(fp_line
+		(start 1.5 1.5)
+		(end 0.458 1.5)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "Edge.Cuts")
+		(uuid "db4313c4-3ede-4c96-bfda-466d2c9182cb")
+	)
+	(fp_arc
+		(start 0.458 1.5)
+		(mid 0 1.8)
+		(end -0.458 1.5)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "Edge.Cuts")
+		(uuid "34a424ed-0ca2-435a-a3d3-f82846ef6e56")
+	)
+	(fp_line
+		(start -0.458 1.5)
+		(end -1.5 1.5)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "Edge.Cuts")
+		(uuid "94879a7b-e4f4-4a31-b30f-cacbb36e702d")
+	)
+	(fp_line
+		(start -1.5 1.5)
+		(end -1.5 -1.5)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "Edge.Cuts")
+		(uuid "219535d6-2961-4cc8-9ea3-5886bd1a28b6")
+	)
+	(pad "" smd rect
+		(at -3.8 0)
+		(size 1.7 2.6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "21f30fbd-9a70-4a6f-a673-22375a20ba49")
+	)
+	(pad "" smd rect
+		(at 3.8 0)
+		(size 1.7 2.6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "96aa797b-e208-475d-956c-24ad56155f02")
+	)
+	(pad "A" smd rect
+		(at -2.0 4.15)
+		(size 1.5 1.3)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "1c1da933-8c22-40e1-8824-5e8b20a238b3")
+	)
+	(pad "C" smd rect
+		(at 0 4.15)
+		(size 1.5 1.3)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "97c830e1-97bd-4196-b931-0819af8c4c99")
+	)
+	(pad "B" smd rect
+		(at 2.0 4.15)
+		(size 1.5 1.3)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "c0627b92-a0b4-41bf-9f70-b03ae3e0a03c")
+	)
+	(pad "" np_thru_hole circle
+		(at -1.2 2.7)
+		(size 0.65 0.65)
+		(drill 0.65)
+		(layers "F&B.Cu" "*.Mask")
+		(uuid "6f48624a-d6c8-4f4c-8b61-3712f990150a")
+	)
+	(pad "" np_thru_hole circle
+		(at 1.2 2.7)
+		(size 0.65 0.65)
+		(drill 0.65)
+		(layers "F&B.Cu" "*.Mask")
+		(uuid "1deb6511-88c0-4e2c-b575-2dd8aaa7ae92")
+	)
+	(embedded_fonts no)
+)

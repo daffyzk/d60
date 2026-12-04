@@ -1,0 +1,242 @@
+(footprint "kailh-pg1316m"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "Kailh PG1316M (CPG1316M01D02) mini ultra-low-profile switch, 13.5x8.9mm body. Land pattern from Kailh drawing CPG1316M01D02. Pads 1/2 = switch, pads 3 = mounting")
+	(tags "kailh pg1316m ultra low profile mini")
+	(property "Reference" "REF**"
+		(at 0 -5.9 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "da09aeeb-4f37-4a41-934b-a7c44672c796")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "kailh-pg1316m"
+		(at 0 5.9 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "2bca3286-914e-4096-b0e6-012d8644f6c3")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "https://modulo.industries/wp-content/uploads/CPG1316M01D02.pdf"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "0adc2668-bdd9-4687-81e4-98dbcb84f84e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "05d918e5-fe21-4438-a0ec-fa728319f751")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -6.75 -4.45)
+		(end 6.75 -4.45)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "9e6c58cb-ffaa-4cfc-808b-439c07222cc4")
+	)
+	(fp_line
+		(start 6.75 -4.45)
+		(end 6.75 4.45)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "b218b013-c08c-4352-89c5-b791f908635a")
+	)
+	(fp_line
+		(start 6.75 4.45)
+		(end -6.75 4.45)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "b1d762f4-8f66-467b-9cf8-e9e3429fa77b")
+	)
+	(fp_line
+		(start -6.75 4.45)
+		(end -6.75 -4.45)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "a06c4a30-e53b-4851-907f-954662a5a870")
+	)
+	(fp_line
+		(start -7.6 -5.2)
+		(end 7.6 -5.2)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "f9ad3ebf-3b0a-4bdb-9d62-cdb4ec3a1039")
+	)
+	(fp_line
+		(start 7.6 -5.2)
+		(end 7.6 5.2)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "d6833c03-d9ce-420d-8bdc-05e944cef536")
+	)
+	(fp_line
+		(start 7.6 5.2)
+		(end -7.6 5.2)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "ff399f1e-09f9-453c-bb25-7255fefcc41d")
+	)
+	(fp_line
+		(start -7.6 5.2)
+		(end -7.6 -5.2)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "54ed5162-8360-40d3-86be-21cfef2be218")
+	)
+	(fp_line
+		(start -5.2 -4.55)
+		(end 5.2 -4.55)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "315626f8-8902-4f82-a965-d684303ca2aa")
+	)
+	(fp_line
+		(start -5.2 4.55)
+		(end 5.2 4.55)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "b0456083-f2c9-4b19-864d-5f89ea9f2a7a")
+	)
+	(fp_line
+		(start -6.85 -2.8)
+		(end -6.85 2.8)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "41730acc-b049-4b54-8c01-bc26c5d13ce8")
+	)
+	(fp_line
+		(start 6.85 -2.8)
+		(end 6.85 2.8)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "6c8783e7-2270-4b16-9250-843db6129ccf")
+	)
+	(pad "" np_thru_hole circle
+		(at -5.8 0)
+		(size 1 1)
+		(drill 1)
+		(layers "F&B.Cu" "*.Mask")
+		(uuid "f6350c22-1eb1-4e35-9ed1-e090f3bd5a66")
+	)
+	(pad "" np_thru_hole circle
+		(at 5.8 0)
+		(size 1.2 1.2)
+		(drill 1.2)
+		(layers "F&B.Cu" "*.Mask")
+		(uuid "e1339a6f-eb0d-4ba5-a05b-4eb513cd6651")
+	)
+	(pad "1" smd rect
+		(at -2.5 0.7)
+		(size 1.55 2)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "b346bd06-deda-47d6-8f11-20ee5367d352")
+	)
+	(pad "2" smd rect
+		(at 2.5 0.7)
+		(size 1.55 2)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "f9a35a29-ee57-4185-972c-44569489d236")
+	)
+	(pad "3" smd rect
+		(at -6.35 -3.95)
+		(size 2 2)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "430eb0a1-1690-4e6f-b688-23b3e87e96c4")
+	)
+	(pad "3" smd rect
+		(at -6.35 3.95)
+		(size 2 2)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "7ddd4ba2-706f-455f-bdef-2cf0ba9f9ad1")
+	)
+	(pad "3" smd rect
+		(at 6.35 -3.95)
+		(size 2 2)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "e53a7cb7-c397-471b-986a-c232912f9f5b")
+	)
+	(pad "3" smd rect
+		(at 6.35 3.95)
+		(size 2 2)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "3c6c41b3-23c3-4742-9993-95401ec7fc6c")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/../../footprints/boards.pretty/PG1316M--装配体.STEP"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)
