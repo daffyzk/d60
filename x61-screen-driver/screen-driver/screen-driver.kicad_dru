@@ -1,0 +1,13 @@
+(version 1)
+
+# Keep copper pours back from the video pairs so the outer-layer GND fill does not
+# pull their impedance down (pairs reference In1/In2, prepreg 0.1 mm).
+(rule "pour clearance video pairs"
+	(constraint clearance (min 0.3mm))
+	(condition "(A.NetClass == 'eDP' || A.NetClass == 'LVDS') && B.Type == 'Zone'"))
+
+# LVDS intra-pair skew. eDP is not checked here: each eDP line is two nets (split by its
+# AC cap); P/N totals across both nets were balanced to 0.124 mm by hand (pairs.py).
+(rule "lvds skew"
+	(constraint skew (max 0.5mm) (within_diff_pairs))
+	(condition "A.NetClass == 'LVDS'"))

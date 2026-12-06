@@ -4578,7 +4578,7 @@
 			)
 		)
 	)
-	(global_label "GND"
+	(global_label "LVDS_CLK_P"
 		(shape passive)
 		(at 355.6 180.34 180)
 		(fields_autoplaced yes)
@@ -4732,7 +4732,7 @@
 			)
 		)
 	)
-	(global_label "+3V3_BR"
+	(global_label "LVDS_CLK_N"
 		(shape passive)
 		(at 355.6 177.8 180)
 		(fields_autoplaced yes)
@@ -5018,7 +5018,7 @@
 			)
 		)
 	)
-	(global_label "GND"
+	(global_label "DDC_SDA"
 		(shape passive)
 		(at 355.6 152.4 180)
 		(fields_autoplaced yes)
@@ -5106,7 +5106,7 @@
 			)
 		)
 	)
-	(global_label "GND"
+	(global_label "+3V3_BR"
 		(shape passive)
 		(at 355.6 144.78 180)
 		(fields_autoplaced yes)
@@ -6140,7 +6140,7 @@
 			)
 		)
 	)
-	(global_label "LVDS_C_P"
+	(global_label "LVDS_B_P"
 		(shape passive)
 		(at 355.6 165.1 180)
 		(fields_autoplaced yes)
@@ -6382,7 +6382,7 @@
 			)
 		)
 	)
-	(global_label "LVDS_CLK_N"
+	(global_label "LVDS_C_N"
 		(shape passive)
 		(at 355.6 170.18 180)
 		(fields_autoplaced yes)
@@ -7042,27 +7042,9 @@
 			)
 		)
 	)
-	(global_label "LVDS_A_N"
-		(shape passive)
-		(at 355.6 147.32 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "9164c77e-b084-43e4-a47a-c059f1530046")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 355.6 147.32 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
+	(no_connect
+		(at 355.6 147.32)
+		(uuid "46dcef66-0e07-426a-ab50-243eb641b369")
 	)
 	(global_label "BL_PWM"
 		(shape passive)
@@ -7130,7 +7112,7 @@
 			)
 		)
 	)
-	(global_label "LVDS_CLK_P"
+	(global_label "LVDS_C_P"
 		(shape passive)
 		(at 355.6 172.72 180)
 		(fields_autoplaced yes)
@@ -7306,7 +7288,7 @@
 			)
 		)
 	)
-	(global_label "LVDS_A_P"
+	(global_label "DDC_SCL"
 		(shape passive)
 		(at 355.6 149.86 180)
 		(fields_autoplaced yes)
@@ -7438,7 +7420,7 @@
 			)
 		)
 	)
-	(global_label "LVDS_B_N"
+	(global_label "LVDS_A_N"
 		(shape passive)
 		(at 355.6 154.94 180)
 		(fields_autoplaced yes)
@@ -7768,7 +7750,7 @@
 			)
 		)
 	)
-	(global_label "LVDS_C_N"
+	(global_label "LVDS_B_N"
 		(shape passive)
 		(at 355.6 162.56 180)
 		(fields_autoplaced yes)
@@ -7922,7 +7904,7 @@
 			)
 		)
 	)
-	(global_label "GND"
+	(global_label "PANEL_VDD"
 		(shape passive)
 		(at 355.6 142.24 180)
 		(fields_autoplaced yes)
@@ -8186,7 +8168,7 @@
 			)
 		)
 	)
-	(global_label "PANEL_VDD"
+	(global_label "GND"
 		(shape passive)
 		(at 355.6 137.16 180)
 		(fields_autoplaced yes)
@@ -8252,7 +8234,7 @@
 			)
 		)
 	)
-	(global_label "DDC_SCL"
+	(global_label "GND"
 		(shape passive)
 		(at 355.6 182.88 180)
 		(fields_autoplaced yes)
@@ -8626,7 +8608,7 @@
 			)
 		)
 	)
-	(global_label "LVDS_B_P"
+	(global_label "LVDS_A_P"
 		(shape passive)
 		(at 355.6 157.48 180)
 		(fields_autoplaced yes)
@@ -8648,7 +8630,7 @@
 			)
 		)
 	)
-	(global_label "DDC_SDA"
+	(global_label "GND"
 		(shape passive)
 		(at 355.6 185.42 180)
 		(fields_autoplaced yes)
@@ -11354,7 +11336,7 @@
 				)
 			)
 		)
-		(property "Value" "HV121P01 LVDS (DF19 20p)"
+		(property "Value" "X61 XGA LVDS (DF19 20p)"
 			(at 363.22 161.29 0)
 			(effects
 				(font
@@ -11362,7 +11344,7 @@
 				)
 			)
 		)
-		(property "Footprint" "footprints:DF19G-20S-1C(06)"
+		(property "Footprint" "footprints:Hirose_DF19L-20P-1H_52"
 			(at 360.68 160.02 0)
 			(effects
 				(font
@@ -11388,7 +11370,7 @@
 				)
 			)
 		)
-		(property "MPN" "Hirose DF19G-20S-1C (mates panel DF19L-20P-1H)"
+		(property "MPN" "Hirose DF19L-20P-1H(52) (cable side: DF19G-20S-1C)"
 			(at 360.68 160.02 0)
 			(effects
 				(font
@@ -13484,6 +13466,167 @@
 			(project "screen-driver"
 				(path "/cb3fd18d-9eb3-49d0-830e-3b5c4c92488c"
 					(reference "R109")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "BL_VIN"
+		(shape passive)
+		(at 238.76 391.16 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "a2d44243-5eb7-4db9-830a-e4a6c4cf7a85")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 238.76 391.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "+3V3_BR"
+		(shape passive)
+		(at 238.76 393.70 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "34097276-71ce-4924-a589-6c6a6c1482cf")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 238.76 393.70 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 238.76 396.24 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "b8beb4ca-4fbc-4c52-9c2b-865ad4bcf5ff")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 238.76 396.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 238.76 398.78 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "9e6727d4-2f2f-421f-952a-72772c21e2aa")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 238.76 398.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x04")
+		(at 243.84 393.70 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e3233626-beaa-4a55-a33c-8d8ac9e381a2")
+		(property "Reference" "J6"
+			(at 246.38 392.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "ThinkLight power (later)"
+			(at 246.38 394.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal"
+			(at 243.84 393.70 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 243.84 393.70 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unswitched ThinkLight supply for later: BL_VIN, +3V3_BR, GND"
+			(at 243.84 393.70 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "0bd3a8d1-bc68-4b77-aa40-1fc10b3bd449")
+		)
+		(pin "2"
+			(uuid "4caf2fe8-798a-45d5-8133-93db13ba3105")
+		)
+		(pin "3"
+			(uuid "ab9102ba-cb37-4863-86cf-18529603632a")
+		)
+		(pin "4"
+			(uuid "3d82dca0-dafd-49de-a894-28ce6ae8b75a")
+		)
+		(instances
+			(project "screen-driver"
+				(path "/cb3fd18d-9eb3-49d0-830e-3b5c4c92488c"
+					(reference "J6")
 					(unit 1)
 				)
 			)
