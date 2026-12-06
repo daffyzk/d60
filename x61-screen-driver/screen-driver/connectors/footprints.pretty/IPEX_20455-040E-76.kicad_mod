@@ -83,4 +83,5 @@
   (fp_line (start 14.35 -3.6) (end -14.35 -3.6) (layer F.CrtYd) (width 0.05))
   (fp_line (start 12.235 -2.05) (end 12.235 -0.37) (layer F.SilkS) (width 0.127))
   (fp_line (start -12.235 -2.05) (end -12.235 -0.37) (layer F.SilkS) (width 0.127))
+  (model "${KIPRJMOD}/connectors/footprints.pretty/20455-040E-76.step" (offset (xyz 0 -0.45 0)) (scale (xyz 1 1 1)) (rotate (xyz -90 0 180)))
 )

@@ -9788,7 +9788,7 @@
 				)
 			)
 		)
-		(property "Value" "10n"
+		(property "Value" "100n"
 			(at 167.64 135.89 0)
 			(effects
 				(font
@@ -10352,7 +10352,7 @@
 				)
 			)
 		)
-		(property "Value" "100k"
+		(property "Value" "10k"
 			(at 314.96 95.25 0)
 			(effects
 				(font

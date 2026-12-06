@@ -155,7 +155,7 @@ for name, yn, yp, col, jn, jp in lv:
         pts = [(X_PIN, pin_y), (X_ESC, pin_y)] + coupled + [(sx - (0.5 - H), j2y), (X_VIA, j2y)]
         seg(n, B, LV_W, pts)
         via(n, X_VIA, j2y)
-        seg(n, F, LV_W, [(X_VIA, j2y), (X_J2, j2y)])
+        seg(n, F, 0.15, [(X_VIA, j2y), (X_J2, j2y)])   # uncoupled at 1.0 pitch: 0.15 -> ~103 ohm
         lengths[n[5:]] = plen(pts) + (X_VIA - X_J2)
 
 # J2 GND pins between/after pairs -> via just past the pair vias
