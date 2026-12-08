@@ -5,9 +5,10 @@ J1,I-PEX CABLINE-VS 40p receptacle (eDP in),20455-040E-76,1,2,https://www.digike
 J2,Hirose DF19L 20p board-edge header (LVDS out),DF19L-20P-1H(52),1,2,https://www.digikey.com/en/products/result?keywords=DF19L-20P-1H(52)
 "J3,J6",JST SH 4p horizontal,SM04B-SRSS-TB(LF)(SN),2,4,https://www.digikey.com/en/products/result?keywords=SM04B-SRSS-TB(LF)(SN)
 J5,JST SH 10p horizontal,SM10B-SRSS-TB(LF)(SN),1,2,https://www.digikey.com/en/products/result?keywords=SM10B-SRSS-TB(LF)(SN)
-FB101,Ferrite 600R@100MHz 1.3A 0603,BLM18KG601SN1D,1,5,https://www.digikey.com/en/products/detail/murata-electronics/BLM18KG601SN1D/1982766
+FB101,Ferrite 220R@100MHz 1.4A 100mR 0603,BLM18PG221SN1D,1,5,https://www.digikey.com/en/products/detail/murata-electronics/BLM18PG221SN1D/1948326
 F301,Fuse 1A fast 63V 1206,0466001.NR,1,3,https://www.digikey.com/en/products/result?keywords=0466001.NR
-"C101-C106,C108-C111,C113-C115,C120,C121",100n 16V X7R 0402 (Murata),GRM155R71C104KA88J,15,50,https://www.digikey.com/en/products/result?keywords=GRM155R71C104KA88J
+"C101-C106,C108-C111,C113,C115,C120,C121",100n 16V X7R 0402 (Murata),GRM155R71C104KA88J,14,50,https://www.digikey.com/en/products/result?keywords=GRM155R71C104KA88J
+C114,"2.2u 10V X5R 0402 (pin 6, NXP ref)",C1005X5R1A225K050BC,1,10,https://www.digikey.com/en/products/result?keywords=C1005X5R1A225K050BC
 "C107,C117",10u 25V X5R 0805 (Murata),GRM21BR61E106KA73L,2,10,https://www.digikey.com/en/products/result?keywords=GRM21BR61E106KA73L
 C112,4.7u 25V X5R 0603 (TDK),C1608X5R1E475K080AC,1,10,https://www.digikey.com/en/products/result?keywords=C1608X5R1E475K080AC
 C118,1n 50V X7R 0402,CL05B102KB5NNNC,1,10,https://www.digikey.com/en/products/result?keywords=CL05B102KB5NNNC

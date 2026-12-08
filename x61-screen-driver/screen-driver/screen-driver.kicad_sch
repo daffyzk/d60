@@ -9917,7 +9917,7 @@
 				)
 			)
 		)
-		(property "Value" "600R@100MHz 1A"
+		(property "Value" "220R@100MHz 1.4A"
 			(at 114.3 110.49 0)
 			(effects
 				(font
@@ -11657,7 +11657,7 @@
 				)
 			)
 		)
-		(property "Value" "100n"
+		(property "Value" "2.2u"
 			(at 157.48 135.89 0)
 			(effects
 				(font

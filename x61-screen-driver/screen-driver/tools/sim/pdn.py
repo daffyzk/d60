@@ -11,7 +11,7 @@ No on-die / package capacitance (unknown): results above ~100 MHz are pessimisti
 
 Sources:
   VDD_1V8: PTN3460 internal LDO at pin 19 (output impedance assumed 50 mOhm + 160 nH: 1 Ohm @ 1 MHz).
-  +3V3_BR: LCD_VCC from the Framework through FB101 (BLM18KG601: Rdc 80 mOhm, 1.5 uH || 650 Ohm || 1.2 pF),
+  +3V3_BR: LCD_VCC from the Framework through FB101 (BLM18PG221: Rdc 70 mOhm, 0.5 uH || 250 Ohm || 1 pF),
            C117 10 uF on LCD_VCC, Framework supply 20 mOhm + 30 nH behind it.
 Targets: 1V8 core ~93 mA (datasheet Pcons, single vs dual supply), 50 % step, 3 % ripple -> 1.0 Ohm.
          3V3 ~130 mA, 50 % step, 5 % ripple -> 2.5 Ohm.
@@ -26,8 +26,8 @@ W = 2 * np.pi * F
 # value (F) x DC-bias factor at the rail voltage, ESR (Ohm), ESL body + pads (H)
 CAPS = {
     'C112': (4.7e-6 * 0.75, 0.006, 0.45e-9),    # C1608X5R1E475K080AC @1.8 V
-    'C113': (100e-9 * 0.95, 0.04, 0.35e-9),     # GRM155R71C104KA88J
-    'C114': (100e-9 * 0.95, 0.04, 0.35e-9),
+    'C113': (100e-9 * 0.95, 0.04, 0.35e-9),     # GRM155R71C104KA88J, next to pin 6 feed via
+    'C114': (2.2e-6 * 0.7, 0.008, 0.35e-9),     # C1005X5R1A225K050BC @1.8 V, next to pin 6 feed via
     'C115': (100e-9 * 0.95, 0.04, 0.35e-9),
     'C120': (100e-9 * 0.95, 0.04, 0.35e-9),
     'C107': (10e-6 * 0.6, 0.004, 0.55e-9),      # GRM21BR61E106KA73L @3.3 V
@@ -53,7 +53,7 @@ def ldo():
 
 
 def ferrite_and_upstream():
-    zfb = 0.08 + 1 / (1 / (1j * W * 1.5e-6) + 1 / 650 + 1j * W * 1.2e-12)
+    zfb = 0.07 + 1 / (1 / (1j * W * 0.5e-6) + 1 / 250 + 1j * W * 1.0e-12)   # BLM18PG221SN1D
     c117 = zc(10e-6 * 0.6, 0.004, 1.0e-9)
     fw = 0.02 + 1j * W * 30e-9
     return zfb + 1 / (1 / c117 + 1 / fw)
@@ -96,12 +96,6 @@ def main(path, png=None):
             curves.append((f'{net} p{pin}', z, TARGET[net]))
             b = bands(z)
             print(f'{net:8s} {pin:>3s}  ' + ' '.join(f'{v:6.2f}@{f / 1e6:6.2f}M' for v, f in b) + f'  {TARGET[net]:.1f}')
-    # what-if: pin 6 with a 2.2 uF + 100 nF pair 2 mm away (NXP reference decoupling)
-    p6 = geom['VDD_1V8']['pins']['6']
-    lw = 0.110e-9 * 2 / 0.37 + 0.2e-9
-    z6 = pin_z('VDD_1V8', '6', p6, extra=[(2.2e-6 * 0.8, 0.008, 0.4e-9, lw), (95e-9, 0.04, 0.35e-9, lw)])
-    curves.append(('VDD_1V8 p6 + 2.2u/100n @2 mm (what-if)', z6, 1.0))
-    print('what-if pin 6 + 2.2u/100n @2mm: ' + ' '.join(f'{v:6.2f}@{f / 1e6:6.2f}M' for v, f in bands(z6)))
     if png:
         import matplotlib
         matplotlib.use('Agg')

@@ -94,11 +94,11 @@ capacitive divider Cm/C x aggressor leg swing.
 | DP0_P_C -> AUX_P_C (F.Cu) | 2.4 mm | 0.45 mm | 0.4 mV diff (0.1 % of swing) |
 | LVDS_A <-> LVDS_B, LVDS_C <-> LVDS_CLK (B.Cu) | 8-10 mm | 0.27 mm (min) | 0.3 mV diff (0.1 %) |
 | DP0 <-> DP1 pairs | 2.3-2.6 mm | 0.45-0.85 mm | <= 0.3 mV diff |
-| LVDS_C_N -> PTN_DEV_CFG (strap, B.Cu) | 6.5 mm | 0.13 mm | <= 18 mV spike on a static strap, read only at reset |
 | DP1_N_C -> PTN_RST_N | 1.3 mm | 0.25 mm | <= 7 mV spike (RST_N threshold ~1 V) |
 
-Pass: worst high-speed victim 0.4 mV against a 100 mV LVDS / ~40 mV eDP budget. Output of the run:
-`python3 xtalk.py geom.json` (geom from `xtalk_geom.py` via `tools/pcbgen/run.sh`).
+Pass: worst high-speed victim 0.4 mV against a 100 mV LVDS / ~40 mV eDP budget.
+(Before the strap reroute, LVDS_C_N ran 0.13 mm from PTN_DEV_CFG for 6.5 mm, <= 18 mV: harmless but
+avoidable. R108 now sits on top next to pin 12 and that trace is gone.)
 
 ## 7. Power distribution (`pdn_geom.py` + `pdn.py`)
 
@@ -109,25 +109,27 @@ at pin 19 (assumed 50 mOhm + 160 nH), +3V3_BR through FB101 from LCD_VCC.
 Targets: VDD_1V8 1.0 ohm (93 mA core, 50 % step, 3 %), +3V3_BR 2.5 ohm (130 mA, 50 % step, 5 %).
 Currents from datasheet Table 18 (430 mW single supply, 290 mW dual: the difference is the 1V8 core).
 
-Routed path to the nearest cap: pin 19 C115 2.8 mm, pin 45 C120 1.7 mm, pin 50 C121 2.8 mm,
-pin 38 C121 4.8 mm, pins 13/14 C108 ~4 mm, **pin 6 C115 9.2 mm**. C113/C114 are 14-20 mm and 2 vias from
-every pin: they act as bulk only.
+Decoupling after the improvement pass (NXP reference: 4.7 uF + 100 nF pin 19, 100 nF pin 45,
+2.2 uF + 100 nF pin 6, total < 8 uF):
+- C113 100 nF + C114 2.2 uF moved to the top side at the corner via (124.98, 114.98), fed from pin 6
+  by a 0.35 mm trace under the package (was 0.15 mm), GND straight into the exposed-pad vias.
+  Total VDD_1V8 = 4.7 + 2.2 + 3 x 0.1 = 7.2 uF.
+- FB101 BLM18KG601SN1D -> BLM18PG221SN1D (lower low-frequency inductance, kills the 50 kHz peak).
 
-| rail / pin | 1 k - 1 MHz | 1 - 10 MHz | 10 - 100 MHz | target |
-|---|---|---|---|---|
-| VDD_1V8 p6 | 0.77 @ 200 kHz | 0.55 | 0.63 | 1.0 |
-| VDD_1V8 p19 | 0.76 | 0.33 | 0.37 | 1.0 |
-| VDD_1V8 p45 | 0.77 | 0.70 | 0.47 | 1.0 |
-| +3V3_BR p13/14 | **2.32 @ 50 kHz** | 0.63 | 0.28 | 2.5 |
-| +3V3_BR p38/50 | **2.32 @ 50 kHz** | 1.54 @ 2.4 MHz | 0.62 | 2.5 |
+| rail / pin | 1 k - 1 MHz | 1 - 10 MHz | 10 - 100 MHz | before (worst band) | target |
+|---|---|---|---|---|---|
+| VDD_1V8 p6 | 0.59 @ 170 kHz | 0.15 | 0.40 | 0.77 / 0.55 / 0.63 | 1.0 |
+| VDD_1V8 p19 | 0.58 | 0.09 | 0.26 | 0.76 / 0.33 / 0.37 | 1.0 |
+| VDD_1V8 p45 | 0.59 | 0.23 | 0.38 | 0.77 / 0.70 / 0.47 | 1.0 |
+| +3V3_BR p13/14 | 0.90 @ 90 kHz | 0.63 | 0.28 | 2.32 @ 50 kHz | 2.5 |
+| +3V3_BR p38/50 | 0.90 | 1.51 @ 2.4 MHz | 0.62 | 2.32 @ 50 kHz | 2.5 |
 
 ![PDN impedance](screen-driver-pdn.png)
 
-Pass up to ~150 MHz on every pin; above that the die / package capacitance (not modelled) takes over.
-- Pin 6 is the weakest at high frequency. NXP's example decoupling puts 2.2 uF + 100 nF on pin 6: with that
-  pair 2 mm away pin 6 drops to 0.23 ohm at 100 MHz (dashed curve). No room on this layout; not needed
-  to pass. Do it on the shaped board.
-- +3V3_BR: FB101 resonates with C107 (10 uF) near 50 kHz, close to the XGA line rate (48.4 kHz).
-  Peak depends on the ferrite's low-frequency inductance (not specified): 1.5 uH -> 2.3 ohm, 3 uH -> 4.6 ohm.
-  Worst case ~0.2-0.4 V ringing on a 100 mA step; PTN3460 VDD min 3.0 V. Bench fallback: bridge FB101
-  (0 ohm: 0.12 ohm peak) or swap to BLM18PG221SN1D (~0.5 uH: 1.1 ohm).
+Pass on every pin up to ~250 MHz on 1V8 (was ~150 MHz); above that the die / package capacitance
+(not modelled) takes over. The 3V3 ferrite resonance dropped from 2.3 ohm (up to 4.6 ohm, the old bead's
+low-frequency inductance is not specified) to 0.9 ohm. Bench fallback still: bridge FB101.
+
+Also moved in the same pass: R101 (EPS_N pull-up) to the top next to pin 56, R108 (DEV_CFG pull-down)
+to the top next to pin 12, PD_N rerouted direct; 25+ mm of slow traces removed. High-speed routing
+untouched (net lengths identical), so sections 1, 4 and 5 still hold.
