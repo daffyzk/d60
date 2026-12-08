@@ -7,17 +7,18 @@ J2,Hirose DF19L 20p board-edge header (LVDS out),DF19L-20P-1H(52),1,2,https://ww
 J5,JST SH 10p horizontal,SM10B-SRSS-TB(LF)(SN),1,2,https://www.digikey.com/en/products/result?keywords=SM10B-SRSS-TB(LF)(SN)
 FB101,Ferrite 600R@100MHz 1.3A 0603,BLM18KG601SN1D,1,5,https://www.digikey.com/en/products/detail/murata-electronics/BLM18KG601SN1D/1982766
 F301,Fuse 1A fast 63V 1206,0466001.NR,1,3,https://www.digikey.com/en/products/result?keywords=0466001.NR
-"C101-C106,C108-C111,C113-C115",100n 16V X7R 0402,CL05B104KO5NNNC,13,50,https://www.digikey.com/en/products/result?keywords=CL05B104KO5NNNC
-"C107,C117",10u 25V X5R 0805,CL21A106KAYNNNE,2,10,https://www.digikey.com/en/products/result?keywords=CL21A106KAYNNNE
-C112,4.7u 16V X5R 0603,CL10A475KO8NNNC,1,10,https://www.digikey.com/en/products/result?keywords=CL10A475KO8NNNC
+"C101-C106,C108-C111,C113-C115,C120,C121",100n 16V X7R 0402 (Murata),GRM155R71C104KA88J,15,50,https://www.digikey.com/en/products/result?keywords=GRM155R71C104KA88J
+"C107,C117",10u 25V X5R 0805 (Murata),GRM21BR61E106KA73L,2,10,https://www.digikey.com/en/products/result?keywords=GRM21BR61E106KA73L
+C112,4.7u 25V X5R 0603 (TDK),C1608X5R1E475K080AC,1,10,https://www.digikey.com/en/products/result?keywords=C1608X5R1E475K080AC
 C118,1n 50V X7R 0402,CL05B102KB5NNNC,1,10,https://www.digikey.com/en/products/result?keywords=CL05B102KB5NNNC
-"C119,C301",1u 25V X5R 0402,CL05A105KA5NNNC,2,10,https://www.digikey.com/en/products/result?keywords=CL05A105KA5NNNC
-C302,"1u 50V X7R 0805 (BL_VIN, >=35V)",CL21B105KBFNNNE,1,10,https://www.digikey.com/en/products/result?keywords=CL21B105KBFNNNE
+"C119,C301",1u 25V X5R 0402,CL05A105KA5NQNC,2,10,https://www.digikey.com/en/products/result?keywords=CL05A105KA5NQNC
+C302,"1u 50V X7R 0805 (Taiyo Yuden; BL_VIN, >=35V)",UMK212B7105KG-T,1,10,https://www.digikey.com/en/products/result?keywords=UMK212B7105KG-T
 "R101-R108,R113,R115",10k 1% 0402,RC0402FR-0710KL,10,50,https://www.digikey.com/en/products/result?keywords=RC0402FR-0710KL
 R109-R112,2.2k 1% 0402,RC0402FR-072K2L,4,20,https://www.digikey.com/en/products/result?keywords=RC0402FR-072K2L
-"R116,R118",0R 0402,RC0402JR-070RL,2,10,https://www.digikey.com/en/products/result?keywords=RC0402JR-070RL
+"R116,R118",0R 0402,RC0402FR-070RL,2,10,https://www.digikey.com/en/products/result?keywords=RC0402FR-070RL
 R120,100R 1% 0402,RC0402FR-07100RL,1,10,https://www.digikey.com/en/products/result?keywords=RC0402FR-07100RL
 "J3,J6 mate",JST SH 4p receptacle housing,SHR-04V-S-B,,10,https://digikey.com/product-detail/en/SHR-04V-S-B/455-1379-ND/759868
 J5 mate,JST SH 10p receptacle housing,SHR-10V-S-B,,6,https://www.digikey.com/en/products/detail/jst-sales-america-inc/SHR-10V-S-B/759874
-crimp (DIY),JST SH socket contact 28-32 AWG,SSH-003T-P0.2-H,,100,https://www.digikey.com/en/products/detail/jst-sales-america-inc/SSH-003T-P0-2-H/2804713
-crimp (easy),JST SH pre-crimped lead 6in 28AWG socket-socket,ASSHSSH28K152,,40,https://www.digikey.com/en/products/detail/jst-sales-america-inc/ASSHSSH28K152/6009452
+crimp (DIY),"JST SH socket contact 28-32 AWG (buy Strip, not Tape & Reel)",SSH-003T-P0.2-H,,100,https://www.digikey.com/en/products/detail/jst-sales-america-inc/SSH-003T-P0-2-H/27687550
+J2 cable,Hirose DF19 20p crimp housing (panel cable both ends),DF19G-20S-1C(06),,3,https://www.digikey.com/en/products/detail/hirose-electric-co-ltd/DF19G-20S-1C-06/13626558
+J2 cable,Hirose DF19 socket contact 28-30 AWG,DF19-2830SCFA,,50,https://www.digikey.com/en/products/detail/hirose-electric-co-ltd/DF19-2830SCFA/414168
