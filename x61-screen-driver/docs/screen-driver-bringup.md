@@ -41,7 +41,7 @@ Meter on ohms, between each net and GND (TP105). Expect open / high kOhm, never 
 ## Stage 2: bench power, no Framework, no panel
 
 Feed 3.3 V into **J3 pin 2 (+3V3_BR), pin 1 GND** from a bench supply, **current limit 150 mA**.
-This also back-feeds LCD_VCC through FB101 (harmless, J1 is unplugged) and J6 pin 2.
+This also back-feeds LCD_VCC through FB101 (harmless, J1 is unplugged).
 
 | check | where | expect | if not |
 |---|---|---|---|
@@ -75,10 +75,10 @@ No ACK: SDA/SCL swapped, HPD not high yet (chip not up), wrong bus number, or DE
 ## Stage 4: Framework, no panel
 
 1. **Disconnect the bench supply.** From here the board runs on LCD_VCC from the Framework.
-2. Plug the eDP cable (J1), leave J2 / J4 / J5 / J6 empty. Boot Linux.
-3. **Before connecting anything to J4 or J6:** measure BL_VIN (TP201) to GND. It's the
+2. Plug the eDP cable (J1), leave J2 / J4 / J5 empty. Boot Linux.
+3. **Before connecting anything to J4:** measure BL_VIN (TP201) to GND. It's the
    Framework's backlight supply, well above 3.3 V (12-17 V expected; the 3-LED strings need > ~10.5 V).
-   J6 pin 1 carries it. J4 stays unplugged until stage 6.
+   J4 stays unplugged until stage 6.
 4. Checks:
    - TP104 HPD high, VDD_1V8 still 1.7 - 1.9 V.
    - `cat /sys/class/drm/card*-eDP-1/status` -> `connected`.
