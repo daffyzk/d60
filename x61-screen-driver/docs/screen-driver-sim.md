@@ -24,12 +24,15 @@ and quote "100 ohm diff, 0.127/0.15 on L1/L4" so they adjust the etch.
 | net | I assumed | worst | DC drop (upper bound) |
 |---|---|---|---|
 | BL_PWR | 1.0 A (F301 rating) | 0.25 mm neck, 2 mm long: +13.6 C; main 0.5 mm: +4.3 C | 46 mV |
-| BL_VIN | 1.0 A | +4.3 C | 19 mV |
+| BL_VIN | 1.0 A (fuse rating; LED buck input is ~0.5 A at 12 V) | 0.3 mm, 16 mm: +10 C (+3 C at 0.5 A) | 41 mV |
 | LCD_VCC | 1.0 A (panel IIS, 100 ms) | neck +13.6 C, main +4.3 C | 21 mV |
 | PANEL_VDD | 1.0 A (panel IIS, 100 ms) | +4.3 C, vias 0.3 mm: +3.8 C | 33 mV |
-| 3V_TS | 0.5 A | +0.9 C | 16 mV |
+| 3V_TS | 0.5 A | +1.3 C | 26 mV |
 | +3V3_BR | 0.25 A | +1.3 C | 52 mV |
-| VDD_1V8 | 0.15 A | +0.4 C | 11 mV |
+| VDD_1V8 | 0.15 A | +0.4 C | 8 mV |
+| BL_SW | 0.6 A (500 mA LED + ripple) | 0.3 mm neck at U4: +3.1 C | 8 mV |
+| LED_P | 0.55 A | +1.1 C | 9 mV |
+| LED_N | 0.5 A | +0.9 C, vias 0.3 mm: +0.8 C | 10 mV |
 
 Pass. Necks are short and sit on pads (heat-sinked), real rise lower.
 
@@ -95,6 +98,11 @@ capacitive divider Cm/C x aggressor leg swing.
 | LVDS_A <-> LVDS_B, LVDS_C <-> LVDS_CLK (B.Cu) | 8-10 mm | 0.27 mm (min) | 0.3 mV diff (0.1 %) |
 | DP0 <-> DP1 pairs | 2.3-2.6 mm | 0.45-0.85 mm | <= 0.3 mV diff |
 | DP1_N_C -> PTN_RST_N | 1.3 mm | 0.25 mm | <= 7 mV spike (RST_N threshold ~1 V) |
+| LVDS_CLK_P -> VDD_1V8 | 0.8 mm | 0.21 mm | <= 8 mV spike on the 1.8 V rail (decoupled) |
+| LVDS_A_N -> DDC_SDA (after the LED-driver reroute) | 2.1 mm | 0.85 mm | <= 0.2 mV |
+
+Rerun after the LED-driver refactor (2026-12-09): high-speed copper unchanged (all 136 segments/vias identical),
+40 coupled net pairs, none of the new LED / USB / strap routes comes within 1 mm of a video pair.
 
 Pass: worst high-speed victim 0.4 mV against a 100 mV LVDS / ~40 mV eDP budget.
 (Before the strap reroute, LVDS_C_N ran 0.13 mm from PTN_DEV_CFG for 6.5 mm, <= 18 mV: harmless but
@@ -133,3 +141,22 @@ low-frequency inductance is not specified) to 0.9 ohm. Bench fallback still: bri
 Also moved in the same pass: R101 (EPS_N pull-up) to the top next to pin 56, R108 (DEV_CFG pull-down)
 to the top next to pin 12, PD_N rerouted direct; 25+ mm of slow traces removed. High-speed routing
 untouched (net lengths identical), so sections 1, 4 and 5 still hold.
+
+## 8. LED backlight buck (TPS92510, U4) — hand calc
+
+Added 2026-12-09 when the LED driver moved here from lid-aux. Strip: 30 parallel x 3 series, Vf ~3.1 V, so
+Vout ~9.3 V + 0.2 V sense = ~9.5 V. BL_VIN 12-17 V (Framework backlight rail, after F301).
+
+| item | value | note |
+|---|---|---|
+| LED current | 0.2 V / R205 0.4 ohm = 500 mA | |
+| fsw | 206033 / 330^1.0888 = ~370 kHz | R203 330k |
+| duty | 0.56 (17 V) - 0.79 (12 V) | 3 LEDs in series need BL_VIN > ~10.5 V |
+| inductor ripple, L201 33 uH | 0.34 A pp @ 17 V, 0.16 A pp @ 12 V | |
+| inductor peak | ~0.67 A | L201 (SRN6045TA-330M) Isat must be >= 0.7 A: check the datasheet before buying |
+| D201 SS24 | 2 A / 40 V, avg ~0.22 A @ 17 V | ok |
+| input caps C201/C202 10u 35 V | rms ~0.25 A | ok |
+
+Layout: U4, C201-C203, C206 on top next to the PTN3460's bottom-side footprint. The switch loop
+(C201/C202 -> U4 VIN -> SW -> D201 -> GND) stays on F.Cu with GND vias at each cap and at the U4 EP.
+High-speed copper was not touched by the refactor (section 6).

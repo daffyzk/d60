@@ -5,27 +5,31 @@ Framework 13 mainboard in an X61 chassis. Only the Framework eDP cable crosses t
 
 | board | KiCad project | layers | contents |
 |---|---|---|---|
-| screen-driver | `screen-driver/` (this repo) | 4 | PTN3460 eDP → LVDS, panel power switch, backlight fuse, USB pads |
-| lid-aux | `~/repos/d60/d60_boards/lid-aux/` | 2 | TPS92510 LED backlight, nRF52840 (E73) ZMK dongle, 5 V VBUS boost, OLED, 20-pin flex to the base board (TrackPoint, 6x2 keys, encoder) |
+| screen-driver | `screen-driver/` (this repo) | 4 | PTN3460 eDP → LVDS, panel power switch, TPS92510 LED backlight driver (J4 strip), USB pads + J5 USB link |
+| lid-aux | `~/repos/d60/d60_boards/lid-aux/` | 4 (planned) | **to be reworked:** bare nRF52840-QIAA ZMK dongle + u.FL / FPC antenna, 5 V VBUS boost, OLED, SWD pads. Schematic still has the old LED driver + E73; base-board flex dropped for now |
 | base-board | `~/repos/d60/d60_boards/base-board/` | 2 | Sprintek SK8707-01-004 TrackPoint (3.3 V, 1 mm FFC), 6x2 Kailh PG1316M matrix, Alps EC05E encoder + tact for push |
 
 eDP at 2.7 Gbps needs impedance-controlled pairs over a solid reference and the PTN3460 is a
 0.4 mm QFN, hence 4 layers. Everything on lid-aux is slow (370 kHz buck, USB full speed,
-module with its own antenna), so 2 layers is fine.
+module with its own antenna), so 2 layers was fine; the bare QIAA rework (0.5 mm aQFN-ish fan-out + RF) moves it to 4.
 
-## Board link: screen-driver J5 ↔ lid-aux J1
+**2026-12-09 refactor:** the LED backlight driver moved from lid-aux onto screen-driver (the backlight is an
+LED strip inside the panel, two wires, so it belongs next to the panel connector). The link between the
+boards shrank to USB only.
 
-JST-SH 10-pin (SM10B-SRSS-TB) on both boards, straight 1:1 cable.
+## Board link: screen-driver J5 ↔ lid-aux
+
+JST-SH 4-pin (SM04B-SRSS-TB) on both boards, straight 1:1 cable (SHR-04V-S-B both ends).
 
 | pin | net | notes |
 |---|---|---|
-| 1, 2 | BL_VIN | Framework BL_POWER 12-17 V, 1 A fuse F301 on screen-driver, ~0.5 A max |
-| 3 | BL_EN | Framework BLK_OFF_N (or PTN3460 BKLTEN via R117) |
-| 4 | BL_PWM | Framework BLK_PWM_LCD 200 Hz-2 kHz (or PTN3460 PWMO via R119) |
-| 5, 6, 10 | GND | |
-| 7 | 3V_TS | 3.3 V, fused on the mainboard, **S0 only** |
-| 8 | USB_DN | 90 Ω pair with pin 9 |
-| 9 | USB_DP | |
+| 1 | GND | |
+| 2 | 3V_TS | 3.3 V, fused on the mainboard, **S0 only** |
+| 3 | USB_DP | 90 Ω pair with pin 4, keep the cable short and twisted |
+| 4 | USB_DN | |
+
+Backlight (on screen-driver now): BL_VIN 12-17 V through F301 → U4 TPS92510 buck → J4 (pin 1 LED+, pin 2
+LED-), 500 mA. Enable / PWM from the Framework (BLK_OFF_N / BLK_PWM_LCD) via R116 / R118.
 
 ## USB source
 

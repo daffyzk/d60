@@ -11,12 +11,16 @@ import pcbnew
 
 LOADS = {  # net: (amps, why)
     'BL_PWR': (1.0, 'backlight, = F301 rating (worst case)'),
-    'BL_VIN': (1.0, 'backlight before fuse'),
+    'BL_VIN': (1.0, 'LED buck input after fuse (~0.5 A at 12 V, fuse rating as worst case)'),
     'LCD_VCC': (1.0, 'panel initial-stage current IIS (N121X5: 1.0 A, first 100 ms)'),
     'PANEL_VDD': (1.0, 'switched panel 3.3 V, IIS 1.0 A'),
-    '3V_TS': (0.5, 'touch 3.3 V to lid-aux'),
+    '3V_TS': (0.5, 'touch 3.3 V to lid-aux (J5 pin 2)'),
     '+3V3_BR': (0.25, 'PTN3460 + pull-ups'),
     'VDD_1V8': (0.15, 'PTN3460 core'),
+    'BL_SW': (0.6, 'TPS92510 switch node: 500 mA LED + ripple peak (rms below this)'),
+    'LED_P': (0.55, 'LED strip, 500 mA set by R205 + ripple'),
+    'LED_N': (0.5, 'LED strip return through R205 sense'),
+    'USB_DP': (0.01, 'USB 2.0 FS to lid-aux (signal)'),
 }
 T_CU, T_VIA, RHO, K_EXT, K_INT = 0.035, 0.020, 1.72e-8, 0.048, 0.024
 MIL2 = 1 / (0.0254 ** 2)

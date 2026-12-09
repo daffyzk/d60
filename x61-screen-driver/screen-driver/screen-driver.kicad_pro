@@ -415,6 +415,18 @@
       {
         "netclass": "Supply",
         "pattern": "VDD_1V8"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "BL_SW"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "LED_P"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "LED_N"
       }
     ]
   },
