@@ -21,14 +21,15 @@ Tool: `screen-driver/tools/bringup/ptn3460.py` (Linux i2c-dev, no dependencies).
 
 Backlight: the LED driver (U4 TPS92510) is on this board. BL_EN / BL_PWM come from the Framework
 (BL_ENABLE / BL_PWM_DIM) through R116 / R118 (0R). The PTN3460's BKLTEN / PWMO are not used (no-connect).
-LED strip on J4 (pin 1 = LED+, pin 2 = LED-), 500 mA set by R205 (0.4 ohm). J5 is now only the USB link
-to lid-aux: 1 GND, 2 3V_TS, 3 USB_DP, 4 USB_DN.
+LED strip on J4 (pin 1 = LED+, pin 2 = LED-), 500 mA set by R205 (0.4 ohm). The board sits in the base:
+J4's two wires run ~30 cm through a hinge hole to the strip (twisted pair). No USB link any more (J5 and
+the TP301-304 touch pads were removed 2026-12-09; the dongle lives on the base board).
 
 ## Stage 0: bare board (before soldering)
 
 Meter on ohms, between each net and GND (TP105). Expect open / high kOhm, never a short:
 +3V3_BR (J3 pin 2), VDD_1V8 (TP101), LCD_VCC (C117), PANEL_VDD (TP103), BL_PWR / BL_VIN (F301 ends, TP201),
-3V_TS (TP301, J5 pin 2), LED+ / LED- (TP202 / TP203). BL_SW (D201 cathode) to GND too.
+LED+ / LED- (TP202 / TP203). BL_SW (D201 cathode) to GND too.
 
 ## Stage 1: after assembly, unpowered
 
@@ -75,7 +76,7 @@ No ACK: SDA/SCL swapped, HPD not high yet (chip not up), wrong bus number, or DE
 ## Stage 4: Framework, no panel
 
 1. **Disconnect the bench supply.** From here the board runs on LCD_VCC from the Framework.
-2. Plug the eDP cable (J1), leave J2 / J4 / J5 empty. Boot Linux.
+2. Plug the eDP cable (J1), leave J2 / J4 empty. Boot Linux.
 3. **Before connecting anything to J4:** measure BL_VIN (TP201) to GND. It's the
    Framework's backlight supply, well above 3.3 V (12-17 V expected; the 3-LED strings need > ~10.5 V).
    J4 stays unplugged until stage 6.

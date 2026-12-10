@@ -24,10 +24,9 @@ and quote "100 ohm diff, 0.127/0.15 on L1/L4" so they adjust the etch.
 | net | I assumed | worst | DC drop (upper bound) |
 |---|---|---|---|
 | BL_PWR | 1.0 A (F301 rating) | 0.25 mm neck, 2 mm long: +13.6 C; main 0.5 mm: +4.3 C | 46 mV |
-| BL_VIN | 1.0 A (fuse rating; LED buck input is ~0.5 A at 12 V) | 0.3 mm, 16 mm: +10 C (+3 C at 0.5 A) | 41 mV |
+| BL_VIN | 1.0 A (fuse rating; LED buck input is ~0.5 A at 12 V) | 0.3 mm, 16 mm: +10 C (+3 C at 0.5 A) | 37 mV |
 | LCD_VCC | 1.0 A (panel IIS, 100 ms) | neck +13.6 C, main +4.3 C | 21 mV |
 | PANEL_VDD | 1.0 A (panel IIS, 100 ms) | +4.3 C, vias 0.3 mm: +3.8 C | 33 mV |
-| 3V_TS | 0.5 A | +1.3 C | 26 mV |
 | +3V3_BR | 0.25 A | +1.3 C | 52 mV |
 | VDD_1V8 | 0.15 A | +0.4 C | 8 mV |
 | BL_SW | 0.6 A (500 mA LED + ripple) | 0.3 mm neck at U4: +3.1 C | 8 mV |
@@ -102,7 +101,7 @@ capacitive divider Cm/C x aggressor leg swing.
 | LVDS_A_N -> DDC_SDA (after the LED-driver reroute) | 2.1 mm | 0.85 mm | <= 0.2 mV |
 
 Rerun after the LED-driver refactor (2026-12-09): high-speed copper unchanged (all 136 segments/vias identical),
-40 coupled net pairs, none of the new LED / USB / strap routes comes within 1 mm of a video pair.
+40 coupled net pairs, none of the new LED / strap routes comes within 1 mm of a video pair.
 
 Pass: worst high-speed victim 0.4 mV against a 100 mV LVDS / ~40 mV eDP budget.
 (Before the strap reroute, LVDS_C_N ran 0.13 mm from PTN_DEV_CFG for 6.5 mm, <= 18 mV: harmless but

@@ -4955,17 +4955,6 @@
 		)
 		(uuid "7394f208-88c0-46eb-ad7e-3f2812f9c1c1")
 	)
-	(text "Link to the 2-layer lid-aux board (backlight + keyboard dongle).\nUSB: Framework eDP port 8 (touchscreen USB), mainboard eDP pins 29/30 = 3V_TS,\n31/32 = USB_DP/USB_DN. The stock 40-pin panel cable on J1 does not carry them,\nso they land on solder pads for now (pigtail from the touchscreen cable).\nRoute D+/D- as a 90R differential pair. See docs/lid-usb-dongle.md.\n\nBoard link, JST-SH 10p (SM10B-SRSS-TB), straight 1:1 cable:\n 1,2 BL_VIN 12-17 V fused on screen-driver | 3 BL_EN | 4 BL_PWM\n 5,6,10 GND | 7 3V_TS | 8 USB_DN | 9 USB_DP (90R pair)"
-		(exclude_from_sim no)
-		(at 101.6 274.32 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "956b96f8-acab-49b3-91b6-6e24803f03d4")
-	)
 	(text "PTN3460 eDP -> LVDS bridge\nStrapping (datasheet rev 2.1, tables 4-6, 14, sec 8.3):\n  TESTMODE low  = CFG pins are config, not JTAG\n  CFG1 low      = single LVDS bus\n  CFG2 high     = 18 bpp (HV121P01 is 6-bit)\n  CFG3 low      = 2-lane eDP (source uses lanes 0/1)\n  CFG4 high     = EDID from panel EEPROM over DDC\n                  (swap R113/R114 for internal EDID emulation)\n  DEV_CFG low   = I2C slave 0x40 on MS_SDA/MS_SCL\n  EPS_N high    = 3.3 V only, internal 1.8 V regulator"
 		(exclude_from_sim no)
 		(at 101.6 20.32 0)
@@ -5864,28 +5853,6 @@
 			)
 		)
 	)
-	(global_label "USB_DN"
-		(shape passive)
-		(at 124.46 363.22 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "2407d4b2-2ad0-4440-8e6b-c3bfc6d5169e")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 124.46 363.22 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
 	(global_label "PTN_PVCCEN"
 		(shape passive)
 		(at 264.16 166.37 0)
@@ -6097,28 +6064,6 @@
 		(uuid "2fdc4594-b182-424e-8b44-9714aef746b6")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 264.16 196.85 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "3V_TS"
-		(shape passive)
-		(at 170.18 367.03 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "34f981a7-11cf-4e39-a018-6dbbb360a4eb")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 170.18 367.03 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6388,28 +6333,6 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "GND"
-		(shape passive)
-		(at 170.18 374.65 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "4ca811de-6c2d-403e-b4e7-c16335121da8")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 170.18 374.65 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
 				(hide yes)
 			)
 		)
@@ -6986,28 +6909,6 @@
 			)
 		)
 	)
-	(global_label "3V_TS"
-		(shape passive)
-		(at 111.76 381 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "743ffd9c-d151-4d88-8c54-3ec5d8467c76")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 111.76 381 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
 	(global_label "AUX_N_C"
 		(shape passive)
 		(at 264.16 181.61 0)
@@ -7184,28 +7085,6 @@
 			)
 		)
 	)
-	(global_label "3V_TS"
-		(shape passive)
-		(at 111.76 363.22 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "7f96870c-3c3c-463a-9098-51555df41c52")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 111.76 363.22 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
 	(global_label "GND"
 		(shape input)
 		(at 38.1 64.77 0)
@@ -7263,28 +7142,6 @@
 		(uuid "83bee34b-b7b3-4272-945d-c8dcb25a1fe7")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 218.44 110.49 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "USB_DP"
-		(shape passive)
-		(at 137.16 363.22 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "86456e7f-8cfb-4d9c-80cb-d9e69dfbba8c")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 137.16 363.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9170,28 +9027,6 @@
 	)
 	(global_label "GND"
 		(shape passive)
-		(at 149.86 363.22 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "fd008c8e-8ce2-44b1-bf9b-65eb4ba6b67d")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 149.86 363.22 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "GND"
-		(shape passive)
 		(at 299.72 97.79 270)
 		(fields_autoplaced yes)
 		(effects
@@ -9253,69 +9088,6 @@
 				)
 				(justify right)
 				(hide yes)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 111.76 363.22 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "0ada312b-77b8-46e0-9593-9cfed45d093b")
-		(property "Reference" "TP301"
-			(at 114.3 361.95 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "3V_TS in"
-			(at 114.3 364.49 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_1.5x1.5mm"
-			(at 111.76 363.22 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 111.76 363.22 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 111.76 363.22 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "2c8ea709-262e-4ab1-9bf3-07f7051c0d1f")
-		)
-		(instances
-			(project "screen-driver"
-				(path "/cb3fd18d-9eb3-49d0-830e-3b5c4c92488c"
-					(reference "TP301")
-					(unit 1)
-				)
 			)
 		)
 	)
@@ -9908,72 +9680,6 @@
 			(project "screen-driver"
 				(path "/cb3fd18d-9eb3-49d0-830e-3b5c4c92488c"
 					(reference "C101")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 170.18 370.84 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "2da8b2e2-da95-4843-a21d-56476df3fb3c")
-		(property "Reference" "C301"
-			(at 172.72 369.57 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "1u"
-			(at 172.72 372.11 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 170.18 370.84 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 170.18 370.84 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 170.18 370.84 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "b277c93a-d84a-49d4-9a3b-5f792a4cdbae")
-		)
-		(pin "2"
-			(uuid "800b2c7e-c4f8-42d5-9820-909f2da6df6a")
-		)
-		(instances
-			(project "screen-driver"
-				(path "/cb3fd18d-9eb3-49d0-830e-3b5c4c92488c"
-					(reference "C301")
 					(unit 1)
 				)
 			)
@@ -10604,69 +10310,6 @@
 			(project "screen-driver"
 				(path "/cb3fd18d-9eb3-49d0-830e-3b5c4c92488c"
 					(reference "R115")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 149.86 363.22 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "4711970f-52a7-4517-b33a-d99c747c9e68")
-		(property "Reference" "TP304"
-			(at 152.4 361.95 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND in"
-			(at 152.4 364.49 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_1.5x1.5mm"
-			(at 149.86 363.22 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 149.86 363.22 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 149.86 363.22 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "5cc6454f-e21e-4814-924e-260c7cb8695e")
-		)
-		(instances
-			(project "screen-driver"
-				(path "/cb3fd18d-9eb3-49d0-830e-3b5c4c92488c"
-					(reference "TP304")
 					(unit 1)
 				)
 			)
@@ -11720,69 +11363,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 124.46 363.22 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "86e68320-fb8a-4ec9-89cc-f155bc27f59f")
-		(property "Reference" "TP302"
-			(at 127 361.95 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "USB_DN in"
-			(at 127 364.49 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_1.5x1.5mm"
-			(at 124.46 363.22 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 124.46 363.22 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 124.46 363.22 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c2c322ef-e91a-471c-9991-6661c830cc9d")
-		)
-		(instances
-			(project "screen-driver"
-				(path "/cb3fd18d-9eb3-49d0-830e-3b5c4c92488c"
-					(reference "TP302")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:C")
 		(at 154.94 134.62 0)
 		(unit 1)
@@ -12107,69 +11687,6 @@
 			(project "screen-driver"
 				(path "/cb3fd18d-9eb3-49d0-830e-3b5c4c92488c"
 					(reference "R118")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 111.76 381 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "aafc35dd-2c9a-45e7-b3a9-8349bf96ba02")
-		(property "Reference" "#FLG05"
-			(at 114.3 379.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 114.3 382.27 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 111.76 381 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 111.76 381 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 111.76 381 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "9c828437-7345-4189-91c9-fabd6396765d")
-		)
-		(instances
-			(project "screen-driver"
-				(path "/cb3fd18d-9eb3-49d0-830e-3b5c4c92488c"
-					(reference "#FLG05")
 					(unit 1)
 				)
 			)
@@ -12999,69 +12516,6 @@
 			(project "screen-driver"
 				(path "/cb3fd18d-9eb3-49d0-830e-3b5c4c92488c"
 					(reference "F301")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 137.16 363.22 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "dff62927-1323-4070-84dc-91f65f458e06")
-		(property "Reference" "TP303"
-			(at 139.7 361.95 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "USB_DP in"
-			(at 139.7 364.49 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_1.5x1.5mm"
-			(at 137.16 363.22 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 137.16 363.22 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 137.16 363.22 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "28c57996-093b-4329-b174-1d721527f636")
-		)
-		(instances
-			(project "screen-driver"
-				(path "/cb3fd18d-9eb3-49d0-830e-3b5c4c92488c"
-					(reference "TP303")
 					(unit 1)
 				)
 			)
@@ -13904,166 +13358,6 @@
 		(uuid "c4ee1009-f190-48a3-93f1-89a6a2ef4aed")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 101.6 147.32 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector_Generic:Conn_01x04")
-		(at 220.98 350.52 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "d7b5781c-25c9-4aef-b49d-cdbcbb07704b")
-		(property "Reference" "J5"
-			(at 223.52 349.25 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "to lid-aux (USB)"
-			(at 223.52 351.79 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal"
-			(at 220.98 350.52 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 220.98 350.52 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 220.98 350.52 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c9568411-095a-468e-bacf-6979d1293eae")
-		)
-		(pin "2"
-			(uuid "50afac68-8469-4919-b8b9-a2ade774bab6")
-		)
-		(pin "3"
-			(uuid "2f2bda56-18e7-489b-bc37-73d23acef7a7")
-		)
-		(pin "4"
-			(uuid "4c1f0053-f6ad-4967-a6af-fac2621fc597")
-		)
-		(instances
-			(project "screen-driver"
-				(path "/cb3fd18d-9eb3-49d0-830e-3b5c4c92488c"
-					(reference "J5")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(global_label "GND"
-		(shape passive)
-		(at 215.90 347.98 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "9b90a5aa-71c7-4739-9b60-196675479d5d")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 215.90 347.98 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "3V_TS"
-		(shape passive)
-		(at 215.90 350.52 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "e252bee7-2a9e-49cd-99ea-3c06dbfc66aa")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 215.90 350.52 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "USB_DP"
-		(shape passive)
-		(at 215.90 353.06 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "3463a5d8-86aa-4347-8641-e21c0471ee85")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 215.90 353.06 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "USB_DN"
-		(shape passive)
-		(at 215.90 355.60 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "52a3604d-b73a-4c1c-ae44-e98464079ce3")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 215.90 355.60 0)
 			(effects
 				(font
 					(size 1.27 1.27)

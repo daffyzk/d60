@@ -1,5 +1,5 @@
 Use,Description,Manufacturer Part Number,Needed,Buy qty,DigiKey
-"SD J3 I2C, SD J5 USB to lid-aux, lid-aux OLED (4p)",JST SH 4p receptacle housing,SHR-04V-S-B,1-2 per cable,30,https://www.digikey.com/en/products/detail/jst-sales-america-inc/SHR-04V-S-B/759868
+"SD J3 I2C, OLED (4p)",JST SH 4p receptacle housing,SHR-04V-S-B,1-2 per cable,30,https://www.digikey.com/en/products/detail/jst-sales-america-inc/SHR-04V-S-B/759868
 SD J4 LED strip (2p),JST SH 2p receptacle housing,SHR-02V-S-B,1-2 per cable,20,https://www.digikey.com/en/products/detail/jst-sales-america-inc/SHR-02V-S-B/759866
 DIY crimp (all SH housings),"JST SH socket contact 28-32 AWG (buy Strip, not Tape & Reel)",SSH-003T-P0.2-H,~40,200,https://www.digikey.com/en/products/detail/jst-sales-america-inc/SSH-003T-P0-2-H/27687550
 "SD J2 -> panel cable, spares",Hirose DF19 20p crimp housing,DF19G-20S-1C(06),2 per cable,5,https://www.digikey.com/en/products/detail/hirose-electric-co-ltd/DF19G-20S-1C-06/13626558

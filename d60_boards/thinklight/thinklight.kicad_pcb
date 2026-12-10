@@ -588,7 +588,7 @@
 			(uuid "a033e27f-e51f-4982-b9eb-bc89fd83fb78")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_WS2812B-2020_PLCC4_2.0x2.0mm.stpZ"
+		(model "${KIPRJMOD}/../../footprints/boards.pretty/WS2812B-2020.stp"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -596,7 +596,7 @@
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 0)
+				(xyz 0 0 180)
 			)
 		)
 	)
